@@ -1,0 +1,41 @@
+Lido Lend settle preview (read-only)
+  source                     https://ethereum-rpc.publicnode.com (chain 1)
+  block                      26730910  timestamp 1798486151
+  market                     0xe4af8961b4e5a779b85d8c461be1007e4b78a7933976e0a5f23121682020de29
+  lender                     0xd8765FA896be3D30A49B9a7d95453E34E2c7A056  supplyShares 362989969410261619334449027
+  borrower                   0x83ddF9B39DA1607Db2C52FBA53d1852e38d18157  borrowShares 73967603718981881046027977  collateral 61071551625687430560
+  borrowShares (B)           18060764954130747159672726
+  settlement enabled         true
+  controller                 0xcf1b266d320ca9c0d4e13ef2c46465962f040e88  paused false  rootBadDebt false
+  oracle price               1253211727983050187086342306633124793
+  interest accrued           5344765955933913 over 9012s, fee shares 533925668750296734422
+
+Amounts
+  borrowSharesCanceled       18060764954130747159672726
+  borrowAssetsCanceled       18083750315294964841  (18.083750315294964841 WETH, rounded up)
+  borrowAssetsDown           18083750315294964840  (18.08375031529496484 WETH, rounded down)
+  supplySharesBurned         18065109979020839728024737
+  seizedAssets               14429924259007213309  (14.429924259007213309 wstETH, rounded down)
+  borrower after             borrowShares 55906838764851133886355251  collateral 46641627366680217251
+
+Borrower LTV
+  before                     96.76%  (below-100pct)
+  after                      95.76%  (below-100pct)
+  change                     falls
+  healthy vs LLTV            before true, after true
+
+Controller policy
+  queue root                 0x83ddf9b39da1607db2c52fba53d1852e38d18157  borrower is root: true
+  personal allowance         0 borrow shares (target LTV 0)
+  root allowance             18060783901706874265212439 borrow shares
+  lender settleable          185122517955025229496 (free liquidity 178241999692241277840)
+  verdict                    allowed-root
+
+Result: core and checked controller rules pass
+Warnings
+  - Controller policy is evaluated from settlementFor/nextSettlementBorrower views at the pinned block. The borrow-share-rate guard and same-block state changes are not simulated.
+Notes
+  - borrowAssetsCanceled rounds up, borrowAssetsDown rounds down; they differ by 1 loan-asset unit(s).
+  - supplySharesBurned rounds up (less than one raw supply share extra).
+
+Preview only: not a guarantee the transaction will succeed.

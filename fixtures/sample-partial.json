@@ -1,0 +1,22 @@
+{
+  "name": "sample-partial",
+  "comment": "Synthetic offline fixture. 1:1 share rates plus virtual offsets, price 1.0, borrower at 80% LTV.",
+  "block": { "number": 1, "timestamp": 1000 },
+  "alreadyAccrued": true,
+  "settlementEnabled": true,
+  "marketId": "0xe4af8961b4e5a779b85d8c461be1007e4b78a7933976e0a5f23121682020de29",
+  "params": { "lltv": "860000000000000000" },
+  "market": {
+    "totalSupplyAssets": "1000000000000000000000",
+    "totalSupplyShares": "1000000000000000000000000000",
+    "totalBorrowAssets": "800000000000000000000",
+    "totalBorrowShares": "800000000000000000000000000",
+    "lastUpdate": 1000,
+    "fee": "0"
+  },
+  "oraclePrice": "1000000000000000000000000000000000000",
+  "lender": { "address": "0x1111111111111111111111111111111111111111", "supplyShares": "500000000000000000000000000" },
+  "borrower": { "address": "0x2222222222222222222222222222222222222222", "borrowShares": "80000000000000000000000000", "collateral": "100000000000000000000" },
+  "borrowShares": "20000000000000000000000000",
+  "tokens": { "loan": { "symbol": "LOAN", "decimals": 18 }, "collateral": { "symbol": "COLL", "decimals": 18 } }
+}

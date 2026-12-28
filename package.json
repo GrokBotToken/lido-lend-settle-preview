@@ -1,0 +1,11 @@
+{
+  "name": "lido-lend-settle-preview",
+  "version": "0.1.0",
+  "description": "Read-only preview of a Lido Lend settle call at a pinned block",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "settle-preview": "bin/settle-preview.mjs" },
+  "exports": "./src/index.mjs",
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,9 @@
+✔ controller: root cut above lender settleable supply is rejected (0.12456ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.910816

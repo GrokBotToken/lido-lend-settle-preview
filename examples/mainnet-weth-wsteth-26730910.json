@@ -1,0 +1,136 @@
+{
+  "tool": "lido-lend-settle-preview",
+  "source": "rpc",
+  "chainId": 1,
+  "core": "0x026a770badc7126c7252Ef8d407E5b9C56147491",
+  "marketId": "0xe4af8961b4e5a779b85d8c461be1007e4b78a7933976e0a5f23121682020de29",
+  "block": {
+    "number": 26730910,
+    "timestamp": "1798486151",
+    "hash": "0x19367251c1235e0cb5cd722e9cfbd68f94897e2ee4ea2b8f9decc3120bb43fd9"
+  },
+  "rpcUrl": "https://ethereum-rpc.publicnode.com",
+  "marketCreated": true,
+  "settlementEnabled": true,
+  "params": {
+    "loanToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "collateralToken": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+    "oracle": "0x20a078f9940dc05c46de4153d1bcbd54d2b5b151",
+    "irm": "0x81b7cc9523b30429110282d90db2fa90ff443d91",
+    "lltv": "980000000000000000"
+  },
+  "tokens": {
+    "loan": {
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "decimals": 18,
+      "symbol": "WETH"
+    },
+    "collateral": {
+      "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "decimals": 18,
+      "symbol": "wstETH"
+    }
+  },
+  "oraclePrice": "1253211727983050187086342306633124793",
+  "storedMarket": {
+    "totalSupplyAssets": "1364528099946647692645",
+    "totalSupplyShares": "1363126379408030557297287114",
+    "totalBorrowAssets": "1186286100254406414805",
+    "totalBorrowShares": "1184783608601787579613327843",
+    "lastUpdate": "1798477139",
+    "fee": "100000000000000000"
+  },
+  "accrual": {
+    "elapsedSeconds": "9012",
+    "borrowRatePerSecondWad": "499939083",
+    "interest": "5344765955933913",
+    "feeSharesMinted": "533925668750296734422"
+  },
+  "postAccrualMarket": {
+    "totalSupplyAssets": "1364533444712603626558",
+    "totalSupplyShares": "1363126913333699307594021536",
+    "totalBorrowAssets": "1186291445020362348718",
+    "totalBorrowShares": "1184783608601787579613327843",
+    "lastUpdate": "1798477139",
+    "fee": "100000000000000000"
+  },
+  "lender": {
+    "address": "0xd8765FA896be3D30A49B9a7d95453E34E2c7A056",
+    "supplyShares": "362989969410261619334449027",
+    "borrowShares": "0",
+    "collateral": "0"
+  },
+  "borrower": {
+    "address": "0x83ddF9B39DA1607Db2C52FBA53d1852e38d18157",
+    "supplyShares": "0",
+    "borrowShares": "73967603718981881046027977",
+    "collateral": "61071551625687430560"
+  },
+  "preview": {
+    "inputs": {
+      "borrowShares": "18060764954130747159672726"
+    },
+    "amounts": {
+      "seizedAssets": "14429924259007213309",
+      "borrowAssetsCanceled": "18083750315294964841",
+      "borrowSharesCanceled": "18060764954130747159672726",
+      "supplySharesBurned": "18065109979020839728024737",
+      "borrowAssetsDown": "18083750315294964840"
+    },
+    "rounding": {
+      "borrowAssetsCanceledMinusDown": "1",
+      "supplySharesDenominator": "1364533444712603626559",
+      "supplySharesRoundedUp": true
+    },
+    "borrowerAfter": {
+      "borrowShares": "55906838764851133886355251",
+      "collateral": "46641627366680217251"
+    },
+    "fullClose": {
+      "borrowerBorrowShares": "73967603718981881046027977",
+      "seizedIfFullClose": "59097547750382067171",
+      "zeroPayout": false
+    },
+    "ltv": {
+      "debtBeforeAssetsUp": "74061739935817130683",
+      "collateralValueBefore": "76535584743433802665",
+      "beforeWad": "967677194655144907",
+      "beforeBucket": "below-100pct",
+      "debtAfterAssetsUp": "55977989620522165842",
+      "collateralValueAfter": "58451834428138837826",
+      "afterWad": "957677208391842056",
+      "afterBucket": "below-100pct",
+      "change": "falls",
+      "partialCut": true,
+      "healthyBefore": true,
+      "healthyAfter": true
+    },
+    "controller": {
+      "bound": true,
+      "address": "0xcf1b266d320ca9c0d4e13ef2c46465962f040e88",
+      "paused": false,
+      "hasBadDebt": false,
+      "queueRoot": "0x83ddf9b39da1607db2c52fba53d1852e38d18157",
+      "borrowerIsQueueRoot": true,
+      "personalAllowanceBorrowShares": "0",
+      "rootAllowanceBorrowShares": "18060783901706874265212439",
+      "personalTargetLtv": "0",
+      "marketFreeLiquidity": "178241999692241277840",
+      "lenderSettleableSupplyAssets": "185122517955025229496",
+      "policyVerdict": "allowed-root"
+    },
+    "wouldRevert": false,
+    "reverts": [],
+    "warnings": [
+      {
+        "code": "controller-policy-approximate",
+        "message": "Controller policy is evaluated from settlementFor/nextSettlementBorrower views at the pinned block. The borrow-share-rate guard and same-block state changes are not simulated."
+      }
+    ],
+    "notes": [
+      "borrowAssetsCanceled rounds up, borrowAssetsDown rounds down; they differ by 1 loan-asset unit(s).",
+      "supplySharesBurned rounds up (less than one raw supply share extra)."
+    ]
+  },
+  "disclaimer": "Preview only. Not a guarantee the transaction will succeed: authorization, receiver, token transfer rules, and same-block state changes are not checked."
+}
